@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Fluência sem Fronteiras | Intercâmbio e bolsa de 100%</title>
+    <meta
+      name="description"
+      content="Intercâmbio em El Salvador, Costa Rica, República Dominicana, Guatemala, Honduras, México e Brasil. Concorra a uma bolsa de 100%. Aprenda. Explore. Transforme."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#home">Ir para o conteúdo</a>
+
+    <!-- Logo reutilizable -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="lg" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="28" fill="#B9D9E8" />
+        <path
+          d="M8 38c10-8 20 4 30-2s14-8 18-6"
+          fill="none"
+          stroke="#C7E2D0"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M14 22c8-6 18-4 26 2"
+          fill="none"
+          stroke="#DED5EE"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <path d="M10 44 30 26l22 4-14 6-4 12-6-9z" fill="#14284B" />
+        <path
+          d="M32 8a24 24 0 0 1 22 14"
+          fill="none"
+          stroke="#EFCFCB"
+          stroke-width="3"
+          stroke-dasharray="1 6"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+
+    <header>
+      <div class="wrap nav">
+        <a
+          class="logo"
+          href="#inicio"
+          data-home
+          aria-label="Fluência sem Fronteiras"
+        >
+          <svg class="logo-icon" aria-hidden="true"><use href="#lg" /></svg>
+          <span>
+            Fluência<br />sem Fronteiras
+            <small>Aprenda. Explore. Transforme.</small>
+          </span>
+        </a>
+        <nav id="nav" aria-label="Principal">
+          <ul>
+            <li><a href="#inicio" data-home>Início</a></li>
+            <li><a href="#destinos" data-home>Destinos</a></li>
+            <li><a href="#como" data-home>Como funciona</a></li>
+            <li><a href="#bolsa" data-home>Bolsa de estudos</a></li>
+            <li><a href="#requisitos" data-home>Requisitos</a></li>
+            <li><a href="#sobre" data-home>Sobre nós</a></li>
+            <li><a href="#contato" data-home>Contato</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--primary cta-h" href="#contato" data-home
+          >QUERO ME INSCREVER</a
+        >
+        <button
+          class="burger"
+          id="burger"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <!-- Página principal -->
+    <main id="home">
+      <div class="hero" id="inicio">
+        <div class="wrap">
+          <div>
+            <h1>Seu mundo é maior do que você imagina.</h1>
+            <p class="sub">
+              Aprenda um novo idioma, descubra culturas e viva uma experiência
+              internacional que pode transformar seu futuro.
+            </p>
+            <div class="btns">
+              <a class="btn btn--primary" href="#destinos" data-home
+                >Explore os destinos</a
+              >
+              <a class="btn btn--outline" href="#bolsa" data-home
+                >Conquiste sua bolsa de 100%</a
+              >
+            </div>
+          </div>
+          <div
+            class="art"
+            id="heroart"
+            role="img"
+            aria-label="Ilustração de viagem entre países"
+          ></div>
+        </div>
+      </div>
+
+      <section id="destinos">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h2>Destinos mais populares</h2>
+              <p class="no-margin" id="dest-count"></p>
+            </div>
+            <div class="arrows">
+              <button id="prev" type="button" aria-label="Anterior">←</button>
+              <button id="next" type="button" aria-label="Próximo">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="car"><div class="track wrap" id="dtrack"></div></div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>O que está incluído?</h2>
+          <div class="inc" id="inc"></div>
+          <p class="note note--spaced">
+            Os itens incluídos dependem do programa e do pacote contratado.
+          </p>
+        </div>
+      </section>
+
+      <section class="bolsa" id="bolsa">
+        <div class="wrap">
+          <h2>Seu sonho internacional pode começar com uma bolsa de 100%!</h2>
+          <p>
+            A Fluência sem Fronteiras oferece uma oportunidade de concorrer a
+            uma bolsa integral por meio de duas provas realizadas em parceria
+            com universidades brasileiras.
+          </p>
+          <div class="steps">
+            <div><b>1</b>Faça sua inscrição.</div>
+            <div><b>2</b>Realize as duas provas.</div>
+            <div><b>3</b>Concorra à bolsa de 100%.</div>
+            <div><b>4</b>Prepare-se para embarcar.</div>
+          </div>
+          <a class="btn btn--primary" href="#contato" data-home
+            >QUERO CONCORRER À BOLSA</a
+          >
+          <p class="note">
+            A bolsa é concorrida: nem todos os inscritos serão contemplados.
+            Regras e datas serão divulgadas oficialmente.
+          </p>
+        </div>
+      </section>
+
+      <section class="req" id="requisitos">
+        <div class="wrap">
+          <h2>Requisitos de <span>candidatura:</span></h2>
+          <ol class="req-list">
+            <li><b>01</b><span>Ser maior de idade.</span></li>
+            <li><b>02</b><span>Ser estudante ativo.</span></li>
+            <li><b>03</b><span>Estar entre o ciclo II e VIII.</span></li>
+            <li>
+              <b>04</b
+              ><span>Cumprir os requisitos estabelecidos no edital.</span>
+            </li>
+            <li>
+              <b>05</b
+              ><span>Ter média acadêmica acumulada igual ou superior a 8.</span>
+            </li>
+            <li>
+              <b>06</b
+              ><span
+                >Ter trajetória acadêmica e de conduta íntegra, sem sanções
+                disciplinares nem processos pendentes.</span
+              >
+            </li>
+            <li>
+              <b>07</b
+              ><span
+                >Comprovar domínio do idioma exigido pela universidade de
+                destino.</span
+              >
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="dep">
+        <div class="wrap">
+          <h2>Histórias reais, experiências inesquecíveis.</h2>
+        </div>
+        <div class="car"><div class="track wrap" id="dep"></div></div>
+      </section>
+
+      <section id="como" class="bg-soft">
+        <div class="wrap">
+          <h2>Como funciona o intercâmbio?</h2>
+          <div class="flow">
+            <div>
+              <h3>Escolha seu destino</h3>
+              Compare países, cursos e experiências.
+            </div>
+            <div>
+              <h3>Faça sua inscrição</h3>
+              Preencha o formulário em poucos minutos.
+            </div>
+            <div>
+              <h3>Participe das provas</h3>
+              Duas provas para concorrer à bolsa.
+            </div>
+            <div>
+              <h3>Viva sua experiência internacional</h3>
+              Embarque e aprenda na prática.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre">
+        <div class="wrap">
+          <h2>Sobre nós</h2>
+          <p>
+            A Fluência sem Fronteiras conecta estudantes brasileiros a
+            experiências de idiomas e cultura no exterior, com acompanhamento
+            antes, durante e depois da viagem.
+          </p>
+        </div>
+      </section>
+
+      <section id="contato">
+        <div class="wrap">
+          <div class="formbox">
+            <div>
+              <h2>Comece sua jornada</h2>
+              <p>Conte o que você procura e nossa equipe entra em contato.</p>
+              <a
+                class="btn btn--rose"
+                id="wa-form"
+                href="#"
+                target="_blank"
+                rel="noopener"
+                >Falar pelo WhatsApp</a
+              >
+            </div>
+            <div>
+              <form id="lead-form">
+                <input
+                  class="field"
+                  name="nome"
+                  placeholder="Nome*"
+                  aria-label="Nome"
+                  required
+                  autocomplete="given-name"
+                />
+                <input
+                  class="field"
+                  name="sobrenome"
+                  placeholder="Sobrenome*"
+                  aria-label="Sobrenome"
+                  required
+                  autocomplete="family-name"
+                />
+                <div class="field phone">
+                  <select name="ddi" aria-label="País do telefone"></select>
+                  <input
+                    name="telefone"
+                    type="tel"
+                    inputmode="tel"
+                    aria-label="Telefone com WhatsApp"
+                    required
+                    autocomplete="tel-national"
+                  />
+                </div>
+                <input
+                  class="field"
+                  name="email"
+                  type="email"
+                  placeholder="E-mail*"
+                  aria-label="E-mail"
+                  required
+                  autocomplete="email"
+                />
+                <select
+                  class="field"
+                  name="dest"
+                  aria-label="País de destino"
+                  required
+                >
+                  <option value="" disabled selected>País de destino*</option>
+                </select>
+                <input type="hidden" name="universidade" />
+                <button class="btn btn--primary" type="submit">
+                  QUERO VIVER ESSA EXPERIÊNCIA
+                </button>
+              </form>
+              <div id="form-status" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Páginas de destino y política (se rellenan desde js/main.js) -->
+    <main id="pg"></main>
+
+    <footer>
+      <div class="wrap">
+        <div class="g">
+          <div>
+            <div class="vlogo">
+              <svg class="logo-icon logo-icon--lg" aria-hidden="true">
+                <use href="#lg" />
+              </svg>
+              Fluência sem Fronteiras
+            </div>
+            <p class="slogan">Aprenda. Explore. Transforme.</p>
+          </div>
+          <div>
+            <h4>Navegação</h4>
+            <a href="#inicio" data-home>Início</a>
+            <a href="#como" data-home>Como funciona</a>
+            <a href="#bolsa" data-home>Bolsa de estudos</a>
+            <a href="#sobre" data-home>Sobre nós</a>
+          </div>
+          <div>
+            <h4>Destinos</h4>
+            <div id="footer-dest"></div>
+          </div>
+          <div>
+            <h4>Contato</h4>
+            <a href="#contato" data-home>Formulário</a>
+            <a id="wa-footer" href="#" target="_blank" rel="noopener"
+              >WhatsApp</a
+            >
+            <a href="#" target="_blank" rel="noopener">Instagram</a>
+            <a href="#politica">Política de privacidade</a>
+          </div>
+        </div>
+        <p class="note copyright">
+          © 2026 Fluência sem Fronteiras. Todos os direitos reservados.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
