@@ -21,12 +21,11 @@
   // (no envía nada y lo avisa en pantalla).
   const NOTIFY = {
     email: {
-      // Cuenta gratuita en https://www.emailjs.com — una sola plantilla sirve para todo:
-      //   Asunto: {{subject}}   Para: {{to_email}}   Contenido: {{message}}
+      // Cuenta gratuita en https://www.emailjs.com — dos plantillas:
       serviceId: 'service_27624vw',
       templateId: 'template_wwky43l',
       publicKey: '_v_-RSqqyyYihmtAl',
-      teamEmail: 'fluenciasemfronteiras.br@gmail.com', // recibe cada nueva solicitud
+      teamEmail: 'fluenciasemfronteiras.br@gmail.com',
     },
     // URL de un webhook (Make, Zapier, n8n, Twilio Function…) que envíe el
     // WhatsApp/SMS al número de la persona. Vacío = no se envía mensaje al teléfono.
@@ -265,7 +264,7 @@
     ],
     brasil: [
       { name: 'Universidade de São Paulo (USP)', city: 'São Paulo' },
-      { name: 'PUC-Rio', city: 'Rio de Janeiro' },
+      { name: 'Unicesumar', city: 'Maringa - Paraná' },
     ],
   };
 
@@ -283,11 +282,40 @@
     ['💬', 'Suporte ao estudante'],
   ];
 
-  const TESTIMONIALS = ['A.', 'B.', 'C.'].map((initial) => ({
-    initial,
-    name: 'Primeiro nome',
-    country: 'País visitado',
-  }));
+  // Depoimentos FICTÍCIOS, só para fins educacionais (nomes e relatos inventados).
+  // Troque por relatos reais, com autorização, antes de usar o site comercialmente.
+  const TESTIMONIALS = [
+    {
+      name: 'Camila R.',
+      route: 'Brasil → El Salvador',
+      lang: 'pt',
+      text: 'Eu tinha medo de não conseguir me comunicar, mas em poucas semanas já conversava em espanhol com os colegas. As aulas são práticas e a equipe me ajudou em cada etapa, da inscrição à chegada.',
+    },
+    {
+      name: 'Valeria G.',
+      route: 'El Salvador → Brasil',
+      lang: 'es',
+      text: 'Llegué sin saber casi nada de portugués y, al mes, ya entendía las clases. La gente me recibió con muchísima calidez y la experiencia me abrió la mente a otra forma de ver el mundo.',
+    },
+    {
+      name: 'Lucas M.',
+      route: 'Brasil → Costa Rica',
+      lang: 'pt',
+      text: 'Conhecer a Costa Rica foi muito além das aulas. Nos fins de semana viajávamos com a turma para praias e parques, e voltei com amigos de vários países e muito mais confiança.',
+    },
+    {
+      name: 'Diego H.',
+      route: 'México → Costa Rica',
+      lang: 'es',
+      text: 'Lo mejor fue convivir con estudiantes de distintos países. Practicábamos idiomas todos los días, hicimos excursiones y el acompañamiento del equipo me dio mucha tranquilidad.',
+    },
+    {
+      name: 'Mariana T.',
+      route: 'Brasil → Guatemala',
+      lang: 'pt',
+      text: 'A prova da bolsa me motivou a me preparar de verdade. Na Guatemala aprendi sobre a cultura maia, melhorei meu espanhol e descobri que consigo me virar sozinha em outro país.',
+    },
+  ];
 
   /* 3. ILUSTRACIONES SVG --------------------------------- */
   // [fondo arriba, fondo abajo, color de acento]
@@ -389,12 +417,12 @@
 
     $('#dep').innerHTML = TESTIMONIALS.map(
       (t) => `
-        <div class="card">
-          <div class="av">${t.initial}</div>
-          <span class="tag">Conteúdo demonstrativo</span>
-          <h3>${t.name} · ${t.country}</h3>
-          <p>Aqui entra o relato real do estudante sobre a experiência de intercâmbio. Espaço também para foto e vídeo opcional.</p>
-        </div>`
+        <figure class="card">
+          <div class="av" aria-hidden="true">${t.name[0]}</div>
+          <h3>${t.name}</h3>
+          <p class="note route">${t.route}</p>
+          <blockquote lang="${t.lang}">${t.text}</blockquote>
+        </figure>`
     ).join('');
 
     $('#footer-dest').innerHTML = DESTINATIONS.map(
@@ -418,14 +446,6 @@
     Object.values(NOTIFY.email).every((v) => !isPlaceholder(v));
 
   // Textos de los mensajes -------------------------------------------------
-  const applicantEmailText = (lead) =>
-    `Olá, ${lead.nome}!\n\n` +
-    `Recebemos sua solicitação de intercâmbio para ${lead.dest}` +
-    `${lead.universidade ? ` (${lead.universidade})` : ''}.\n\n` +
-    `Sua solicitação está em processamento. Em breve, alguém da nossa equipe ` +
-    `entrará em contato com você pelo WhatsApp ${lead.telefone} ou por este e-mail.\n\n` +
-    `Fluência sem Fronteiras\nAprenda. Explore. Transforme.`;
-
   const phoneText = (lead) =>
     `Olá, ${lead.nome}! Aqui é a Fluência sem Fronteiras. Recebemos sua ` +
     `solicitação de intercâmbio para ${lead.dest}. Ela está em processamento ` +
@@ -440,8 +460,19 @@
     `Universidade: ${lead.universidade || 'a definir'}`;
 
   // Envíos -------------------------------------------------------------------
-  async function sendEmail({ to_email, to_name, subject, message, reply_to }) {
-    const { serviceId, templateId, publicKey } = NOTIFY.email;
+  // Variables que reciben las plantillas de EmailJS
+  const emailParams = (lead) => ({
+    name: `${lead.nome} ${lead.sobrenome}`,
+    to_name: lead.nome,
+    email: lead.email,
+    phone: lead.telefone,
+    destination: lead.dest,
+    university: lead.universidade || 'a definir',
+    reply_to: lead.email,
+  });
+
+  async function sendEmail(templateId, params) {
+    const { serviceId, publicKey } = NOTIFY.email;
     const response = await fetch(EMAILJS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -449,7 +480,7 @@
         service_id: serviceId,
         template_id: templateId,
         user_id: publicKey,
-        template_params: { to_email, to_name, subject, message, reply_to },
+        template_params: params,
       }),
     });
     if (!response.ok) throw new Error(`E-mail: ${response.status}`);
@@ -476,18 +507,13 @@
   // teléfono de la persona son "mejor esfuerzo": si fallan, no se pierde el lead.
   async function submitLead(lead) {
     const [team, applicant, phone] = await Promise.allSettled([
-      sendEmail({
+      sendEmail(NOTIFY.email.teamTemplateId, {
+        ...emailParams(lead),
         to_email: NOTIFY.email.teamEmail,
-        to_name: 'Equipe',
-        subject: `Nova solicitação: ${lead.nome} ${lead.sobrenome} (${lead.dest})`,
-        message: teamEmailText(lead),
-        reply_to: lead.email,
       }),
-      sendEmail({
+      sendEmail(NOTIFY.email.applicantTemplateId, {
+        ...emailParams(lead),
         to_email: lead.email,
-        to_name: lead.nome,
-        subject: 'Recebemos sua solicitação | Fluência sem Fronteiras',
-        message: applicantEmailText(lead),
       }),
       sendPhoneMessage(lead),
     ]);
