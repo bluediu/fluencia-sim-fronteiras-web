@@ -23,10 +23,10 @@
     email: {
       // Cuenta gratuita en https://www.emailjs.com — una sola plantilla sirve para todo:
       //   Asunto: {{subject}}   Para: {{to_email}}   Contenido: {{message}}
-      serviceId: 'SEU_SERVICE_ID',
-      templateId: 'SEU_TEMPLATE_ID',
-      publicKey: 'SEU_PUBLIC_KEY',
-      teamEmail: 'SEU_EMAIL_DA_EQUIPE', // recibe cada nueva solicitud
+      serviceId: 'service_27624vw',
+      templateId: 'template_wwky43l',
+      publicKey: '_v_-RSqqyyYihmtAl',
+      teamEmail: 'fluenciasemfronteiras.br@gmail.com', // recibe cada nueva solicitud
     },
     // URL de un webhook (Make, Zapier, n8n, Twilio Function…) que envíe el
     // WhatsApp/SMS al número de la persona. Vacío = no se envía mensaje al teléfono.
@@ -84,6 +84,29 @@
       },
     },
     {
+      slug: 'brasil',
+      name: 'Brasil',
+      tagline: 'Praias, florestas e festa o ano todo.',
+      spots: [
+        'Rio de Janeiro',
+        'Cataratas do Iguaçu',
+        'Florianópolis',
+        'Universidades e campus',
+      ],
+      intro:
+        'Imersão em português em um país de praias, florestas, cidades vibrantes e uma enorme diversidade cultural, do Rio de Janeiro ao Sul.',
+      photos: {
+        cover: 'portada.jpg', // cartão do carrossel
+        hero: 'hero.jpg', // topo da página do destino
+        spots: [
+          'el-tunco.jpg', // mesma ordem de "spots"
+          'lago-coatepeque.jpg',
+          'san-salvador.jpg',
+          'universidades.jpg',
+        ],
+      },
+    },
+    {
       slug: 'costa-rica',
       name: 'Costa Rica',
       tagline: 'Natureza e aventura.',
@@ -95,6 +118,16 @@
       ],
       intro:
         'Referência em natureza e ecoturismo, com rotina de estudos e muita vida ao ar livre.',
+      photos: {
+        cover: 'portada.jpg', // cartão do carrossel
+        hero: 'hero.jpg', // topo da página do destino
+        spots: [
+          'el-tunco.jpg', // mesma ordem de "spots"
+          'lago-coatepeque.jpg',
+          'san-salvador.jpg',
+          'universidades.jpg',
+        ],
+      },
     },
     {
       slug: 'republica-dominicana',
@@ -107,6 +140,16 @@
         'Universidades e campus',
       ],
       intro: 'Caribe com história colonial, música e clima quente o ano todo.',
+      photos: {
+        cover: 'portada.jpg', // cartão do carrossel
+        hero: 'hero.jpg', // topo da página do destino
+        spots: [
+          'el-tunco.jpg', // mesma ordem de "spots"
+          'lago-coatepeque.jpg',
+          'san-salvador.jpg',
+          'universidades.jpg',
+        ],
+      },
     },
     {
       slug: 'guatemala',
@@ -120,6 +163,16 @@
       ],
       intro:
         'País de vulcões, lagos e ruínas maias, conhecido pela tradição de estudo de espanhol e pelo contato com culturas indígenas vivas.',
+      photos: {
+        cover: 'portada.jpg', // cartão do carrossel
+        hero: 'hero.jpg', // topo da página do destino
+        spots: [
+          'el-tunco.jpg', // mesma ordem de "spots"
+          'lago-coatepeque.jpg',
+          'san-salvador.jpg',
+          'universidades.jpg',
+        ],
+      },
     },
     {
       slug: 'honduras',
@@ -128,6 +181,16 @@
       spots: ['Copán', 'Roatán', 'Tegucigalpa', 'Universidades e campus'],
       intro:
         'Combina sítios arqueológicos maias, florestas e ilhas caribenhas, com uma vivência autêntica da cultura hondurenha.',
+      photos: {
+        cover: 'portada.jpg', // cartão do carrossel
+        hero: 'hero.jpg', // topo da página do destino
+        spots: [
+          'el-tunco.jpg', // mesma ordem de "spots"
+          'lago-coatepeque.jpg',
+          'san-salvador.jpg',
+          'universidades.jpg',
+        ],
+      },
     },
     {
       slug: 'mexico',
@@ -141,19 +204,16 @@
       ],
       intro:
         'Gastronomia, arte, história e uma enorme diversidade de regiões, da capital às praias do Caribe mexicano.',
-    },
-    {
-      slug: 'brasil',
-      name: 'Brasil',
-      tagline: 'Praias, florestas e festa o ano todo.',
-      spots: [
-        'Rio de Janeiro',
-        'Cataratas do Iguaçu',
-        'Florianópolis',
-        'Universidades e campus',
-      ],
-      intro:
-        'Imersão em português em um país de praias, florestas, cidades vibrantes e uma enorme diversidade cultural, do Rio de Janeiro ao Sul.',
+      photos: {
+        cover: 'portada.jpg', // cartão do carrossel
+        hero: 'hero.jpg', // topo da página do destino
+        spots: [
+          'el-tunco.jpg', // mesma ordem de "spots"
+          'lago-coatepeque.jpg',
+          'san-salvador.jpg',
+          'universidades.jpg',
+        ],
+      },
     },
   ];
 

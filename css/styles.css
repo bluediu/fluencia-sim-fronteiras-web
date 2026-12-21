@@ -83,6 +83,14 @@ img {
 img {
   object-fit: cover; /* fotos reales llenan su marco sin deformarse */
 }
+/* Sprite del logo: sin tamaño ni clics, para que no tape nada */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
 section {
   padding: 84px 0;
 }
